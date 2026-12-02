@@ -1,0 +1,239 @@
+{
+  "ecu_hw_id": "CHERY-T7P-IVI-A2",
+  "vehicle": "Chery Tiggo 7 Pro 2024",
+  "version": "2.4.0",
+  "source_lang": "zh",
+  "format": "locota-resource/1",
+  "strings": [
+    {
+      "key": "menu.home",
+      "text": "主页",
+      "max_len": 12
+    },
+    {
+      "key": "menu.navigation",
+      "text": "导航",
+      "max_len": 14
+    },
+    {
+      "key": "menu.music",
+      "text": "音乐",
+      "max_len": 12
+    },
+    {
+      "key": "menu.radio",
+      "text": "收音机",
+      "max_len": 12
+    },
+    {
+      "key": "menu.phone",
+      "text": "电话",
+      "max_len": 12
+    },
+    {
+      "key": "menu.settings",
+      "text": "设置",
+      "max_len": 14
+    },
+    {
+      "key": "menu.vehicle",
+      "text": "车辆",
+      "max_len": 12
+    },
+    {
+      "key": "climate.ac",
+      "text": "空调",
+      "max_len": 14
+    },
+    {
+      "key": "climate.temperature",
+      "text": "温度",
+      "max_len": 14
+    },
+    {
+      "key": "climate.fan_speed",
+      "text": "风量",
+      "max_len": 22
+    },
+    {
+      "key": "climate.defrost",
+      "text": "除霜",
+      "max_len": 16
+    },
+    {
+      "key": "climate.outside_temp",
+      "text": "外部温度",
+      "max_len": 20
+    },
+    {
+      "key": "seat.heating",
+      "text": "座椅加热",
+      "max_len": 18
+    },
+    {
+      "key": "warn.door_open",
+      "text": "车门未关",
+      "max_len": 16
+    },
+    {
+      "key": "warn.low_fuel",
+      "text": "燃油不足",
+      "max_len": 16
+    },
+    {
+      "key": "warn.tire_pressure",
+      "text": "胎压异常",
+      "max_len": 24
+    },
+    {
+      "key": "warn.seatbelt",
+      "text": "请系好安全带",
+      "max_len": 20
+    },
+    {
+      "key": "warn.engine_check",
+      "text": "请检查发动机",
+      "max_len": 24
+    },
+    {
+      "key": "warn.service",
+      "text": "保养提醒",
+      "max_len": 24
+    },
+    {
+      "key": "drive.mode_eco",
+      "text": "经济模式",
+      "max_len": 16
+    },
+    {
+      "key": "drive.mode_sport",
+      "text": "运动模式",
+      "max_len": 16
+    },
+    {
+      "key": "drive.mode_normal",
+      "text": "标准模式",
+      "max_len": 16
+    },
+    {
+      "key": "adas.lane_keep",
+      "text": "车道保持",
+      "max_len": 18
+    },
+    {
+      "key": "adas.acc",
+      "text": "自适应巡航",
+      "max_len": 18
+    },
+    {
+      "key": "adas.park_assist",
+      "text": "泊车辅助",
+      "max_len": 18
+    },
+    {
+      "key": "camera.rear",
+      "text": "倒车影像",
+      "max_len": 16
+    },
+    {
+      "key": "camera.360",
+      "text": "全景影像",
+      "max_len": 14
+    },
+    {
+      "key": "light.auto",
+      "text": "自动大灯",
+      "max_len": 16
+    },
+    {
+      "key": "light.ambient",
+      "text": "氛围灯",
+      "max_len": 16
+    },
+    {
+      "key": "lock.child",
+      "text": "儿童锁",
+      "max_len": 16
+    },
+    {
+      "key": "sys.language",
+      "text": "语言",
+      "max_len": 10
+    },
+    {
+      "key": "sys.brightness",
+      "text": "亮度",
+      "max_len": 12
+    },
+    {
+      "key": "sys.volume",
+      "text": "音量",
+      "max_len": 16
+    },
+    {
+      "key": "sys.bluetooth",
+      "text": "蓝牙",
+      "max_len": 12
+    },
+    {
+      "key": "sys.update",
+      "text": "系统更新",
+      "max_len": 18
+    },
+    {
+      "key": "sys.update_available",
+      "text": "有可用更新",
+      "max_len": 18
+    },
+    {
+      "key": "sys.installing",
+      "text": "正在安装",
+      "max_len": 14
+    },
+    {
+      "key": "sys.restart",
+      "text": "重新启动",
+      "max_len": 16
+    },
+    {
+      "key": "sys.confirm",
+      "text": "确定",
+      "max_len": 10
+    },
+    {
+      "key": "sys.cancel",
+      "text": "取消",
+      "max_len": 10
+    },
+    {
+      "key": "sys.back",
+      "text": "返回",
+      "max_len": 8
+    },
+    {
+      "key": "sys.time",
+      "text": "时间",
+      "max_len": 8
+    },
+    {
+      "key": "sys.date",
+      "text": "日期",
+      "max_len": 8
+    },
+    {
+      "key": "trip.odometer",
+      "text": "总里程",
+      "max_len": 14
+    },
+    {
+      "key": "trip.avg_consumption",
+      "text": "平均油耗",
+      "max_len": 16
+    },
+    {
+      "key": "trip.range",
+      "text": "续航里程",
+      "max_len": 14
+    }
+  ]
+}

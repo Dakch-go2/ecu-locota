@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ v.vin }}{% endblock %}
+{% block content %}
+<h1 class="mono">{{ v.vin }}</h1><p class="sub">{{ v.brand }} {{ v.model }} · {{ v.owner }} · соңғы байланыс: {{ v.last_seen or '—' }}</p>
+<div class="panel"><h2>Орнатылған блоктар</h2><table><tr><th>Блок</th><th>HW ID</th><th>БЖ нұсқасы</th><th>Интерфейс тілі</th></tr>
+{% for e in ecus %}<tr><td>{{ e.name }}</td><td class="mono">{{ e.hw_id }}</td><td>{{ e.sw_version }}</td><td><span class="badge">{{ e.language }}</span></td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Жаңарту тарихы</h2><table><tr><th>Науқан</th><th>Пакет</th><th>Күйі</th><th>Хабарлама</th><th>Уақыт</th></tr>
+{% for h in history %}<tr><td>{{ h.name }}</td><td class="mono">{{ h.package_version }}</td><td><span class="badge b-{{ h.status }}">{{ h.status }}</span></td><td>{{ h.message or '' }}</td><td class="mono">{{ h.updated_at }}</td></tr>
+{% else %}<tr><td colspan="5">Жаңартулар әлі болған жоқ</td></tr>{% endfor %}</table></div>
+{% endblock %}

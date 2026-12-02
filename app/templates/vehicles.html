@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Көліктер{% endblock %}
+{% block content %}
+<h1>Тіркелген көліктер</h1>
+<p class="sub">Әр көліктің жеке құпия кілті бар — ол API сұраныстарына HMAC қолтаңбасын қою үшін қолданылады</p>
+{% if new_secret %}<div class="secret"><b>Көлік тіркелді: {{ new_secret[0] }}</b><br>Құпия кілт (тек бір рет көрсетіледі, агентке жазыңыз):<br><span class="mono">{{ new_secret[1] }}</span></div>{% endif %}
+<div class="panel"><table><tr><th>VIN</th><th>Модель</th><th>Иесі</th><th>ЭБА күйі</th><th>Соңғы байланыс</th></tr>
+{% for v in vehicles %}<tr><td class="mono"><a href="{{ url_for('views.vehicle_detail', vid=v.id) }}">{{ v.vin }}</a></td><td>{{ v.brand }} {{ v.model }}</td>
+<td>{{ v.owner }}</td><td class="mono">{{ v.ecu_state }}</td><td class="mono">{{ v.last_seen or '—' }}</td></tr>{% endfor %}
+</table></div>
+{% if g.user.role in ('admin','engineer') %}
+<form class="panel" method="post"><h2>Көлікті тіркеу</h2><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<div class="row"><label>VIN (17 таңба)<input name="vin" required maxlength="17" style="width:220px"></label>
+<label>Модель<select name="model_id">{% for m in models %}<option value="{{ m.id }}">{{ m.brand }} {{ m.model }}</option>{% endfor %}</select></label>
+<label>Иесі<input name="owner"></label><label>Ағымдағы БЖ нұсқасы<input name="sw_version" value="1.0.0" style="width:100px"></label><button class="btn">Тіркеу</button></div></form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}БЖ {{ fw.version }}{% endblock %}
+{% block content %}
+<h1>{{ fw.brand }} {{ fw.model }} — {{ fw.ecu_type }} v{{ fw.version }}</h1>
+<p class="sub mono">{{ fw.hw_id }} · шрифт: {{ fw.charset }} · файл: {{ fw.filename }}</p>
+<div class="panel"><h2>Тілдер бойынша прогресс</h2>
+<table><tr><th>Тіл</th><th>Барлығы</th><th>Жаңа</th><th>Авто</th><th>Тексерілді</th><th>Бекітілді</th><th>Прогресс</th><th></th></tr>
+{% for lang, p in progress.items() %}<tr><td><b>{{ LANGS[lang] }}</b> ({{ lang }})</td><td>{{ p.total }}</td><td>{{ p.new }}</td><td>{{ p.auto }}</td><td>{{ p.reviewed }}</td><td>{{ p.approved }}</td>
+<td><div class="bar"><i style="width:{{ p.percent }}%"></i></div>{{ p.percent }}%</td>
+<td><a class="btn gray" href="{{ url_for('views.translate', fw_id=fw.id, lang=lang) }}">Аудару</a>
+{% if g.user.role in ('admin','engineer') %}<form class="inline" method="post" action="{{ url_for('views.build', fw_id=fw.id, lang=lang) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn" {% if p.percent < 100 %}disabled style="opacity:.45"{% endif %}>Пакет жинау</button></form>{% endif %}</td></tr>{% endfor %}
+</table></div>
+<div class="grid2">
+<div class="panel"><h2>Бастапқы жолдар (үзінді)</h2><table><tr><th>Кілт</th><th>Мәтін</th><th>Макс.</th></tr>
+{% for s in strings %}<tr><td class="mono">{{ s.key }}</td><td class="zh">{{ s.source_text }}</td><td>{{ s.max_len }}</td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Жиналған пакеттер</h2><table><tr><th>Нұсқа</th><th>SHA-256</th><th>Уақыт</th></tr>
+{% for p in packages %}<tr><td><a href="{{ url_for('views.package_detail', pkg_id=p.id) }}">{{ p.package_version }}</a></td><td class="mono">{{ p.sha256|short(20) }}</td><td class="mono">{{ p.created_at }}</td></tr>
+{% else %}<tr><td colspan="3">Пакет әлі жиналмаған</td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}

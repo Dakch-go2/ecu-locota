@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><title>Кіру — ECU LocOTA</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="login-wrap"><form class="login" method="post">
+  <h1>ECU <span style="color:var(--brand)">Loc</span>OTA</h1>
+  <p class="sub">ЭБА бағдарламалық жасақтамасын жергіліктендіру және қорғалған қашықтан орнату жүйесі</p>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  <input name="username" placeholder="Логин" autofocus required>
+  <input name="password" type="password" placeholder="Құпиясөз" required>
+  <button class="btn">Кіру</button>
+  <div class="hint">Демо-аккаунттар: <b>admin / admin123</b>, <b>engineer / eng123</b>, <b>translator / tr123</b></div>
+</form></div></body></html>

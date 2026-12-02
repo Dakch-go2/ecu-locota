@@ -1,0 +1,8 @@
+digraph G { rankdir=TB; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.4]; node[fontname="DejaVu Sans" fontsize=10 shape=record style=filled fillcolor="#eef2f8"]; edge[fontname="DejaVu Sans" fontsize=9 arrowhead=vee color="#4a5568"];
+init[label="{app/__init__.py|create_app()}"]; db[label="{db.py|get_db() · query() · execute()\laudit() · seed_demo_data()\l}"];
+auth[label="{auth.py|login() · logout()\llogin_required · roles_required\l}"]; views[label="{views.py|dashboard · models · vehicles\lfirmware · translate · build\lpackages · campaigns · audit\l}"];
+api[label="{api.py|vehicle_auth\lcheck_update() · download()\lreport() · public_key()\l}"]; loc[label="{localization.py|import_resource() · auto_translate()\lvalidate_text() · progress()\lbuild_package() · verify_stored_package()\l}"];
+sec[label="{security.py|sign_manifest() · verify_manifest()\lrequest_signature() · check_request_signature()\lencrypt_payload() · decrypt_payload()\l}" fillcolor="#fde8e8"]; glo[label="{glossary.py|GLOSSARY · SUPPORTED_LANGS\llookup()\l}"];
+ag[label="{agent/vehicle_agent.py|VehicleAgent\lrun_once() · _post() · report()\l}" fillcolor="#e3f4ea"];
+init->db; init->auth; init->views; init->api; views->loc; views->db; views->sec; api->sec; api->db; loc->glo; loc->sec; loc->db; ag->api[style=dashed label="HTTP (HMAC)"];
+}

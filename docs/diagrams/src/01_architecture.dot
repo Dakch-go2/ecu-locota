@@ -1,0 +1,13 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" fontsize=12 pad=0.3 nodesep=0.5 ranksep=0.8 bgcolor=white]; node[fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#eef2f8" color="#4a5568"]; edge[fontname="DejaVu Sans" fontsize=9 color="#4a5568"];
+subgraph cluster_users { label="Пайдаланушылар"; style="rounded,dashed"; color="#a0aec0";
+ adm[label="Әкімші"]; eng[label="Инженер"]; tr[label="Аудармашы"]; }
+subgraph cluster_srv { label="ECU LocOTA сервері (Flask)"; style="rounded,filled"; fillcolor="#fff5f6"; color="#c8102e";
+ web[label="Веб-интерфейс\n(Jinja2, RBAC, CSRF)"]; loc[label="Жергіліктендіру модулі\nимпорт · глоссарий · валидация"];
+ pkg[label="Пакет жинау\nZIP + SHA-256"]; sign[label="Қолтаңба модулі\nEd25519 (жабық кілт)", fillcolor="#fde8e8"];
+ camp[label="OTA науқандары"]; api[label="REST API /api/v1\nHMAC + nonce + timestamp"]; enc[label="Тасымал шифрлау\nHKDF + AES-256-GCM", fillcolor="#fde8e8"];
+ db[label="SQLite ДҚ", shape=cylinder]; fs[label="Пакеттер қоймасы", shape=folder]; aud[label="Аудит журналы", shape=note]; }
+subgraph cluster_car { label="Көлік (Chery / Haval / Geely / Changan)"; style="rounded,filled"; fillcolor="#eefaf2"; color="#1f8a4c";
+ agent[label="OTA-агент (T-Box / IVI)\nқолтаңба · хэш · anti-rollback"]; ab[label="ЭБА A/B слоттары\nIVI · аспаптар панелі"]; }
+{adm eng tr} -> web [label="HTTPS"]; web -> loc; loc -> pkg; pkg -> sign; sign -> fs; web -> camp; loc -> db; camp -> db; pkg -> db; web -> aud;
+agent -> api [label="check-update / download / report"]; api -> camp; api -> enc; enc -> fs [dir=back]; api -> aud; agent -> ab [label="орнату / rollback"];
+}

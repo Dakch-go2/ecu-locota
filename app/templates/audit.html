@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Аудит{% endblock %}
+{% block content %}
+<h1>Аудит журналы</h1><p class="sub">Жүйедегі барлық маңызды әрекеттер мен API сұраныстарының қабылданбау себептері</p>
+<div class="panel"><table><tr><th>#</th><th>Уақыт (UTC)</th><th>Кім</th><th>Әрекет</th><th>Толығырақ</th></tr>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td class="mono">{{ r.ts }}</td><td>{{ r.actor }}</td><td><span class="badge {{ 'b-err' if 'reject' in r.action or 'fail' in r.action else '' }}">{{ r.action }}</span></td><td>{{ r.details }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

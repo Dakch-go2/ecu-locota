@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ p.package_version }}{% endblock %}
+{% block content %}
+<h1>Пакет {{ p.package_version }}</h1><p class="sub mono">{{ p.hw_id }} · {{ p.size }} байт · {{ p.created_at }}</p>
+<div class="panel"><h2>Тұтастықты тексеру</h2>
+<p><span class="badge {{ 'b-ok' if ok else 'b-err' }}">{{ '✔ ЖАРАМДЫ' if ok else '✖ ЖАРАМСЫЗ' }}</span> {{ msg }}</p>
+<p class="mono">SHA-256: {{ p.sha256 }}</p>
+<p class="mono" style="word-break:break-all">Ed25519 қолтаңба: {{ p.signature }}</p>
+<a class="btn gray" href="{{ url_for('views.package_manifest', pkg_id=p.id) }}">Манифестті жүктеу</a>
+<a class="btn" href="{{ url_for('views.campaigns') }}">OTA науқанын құру →</a></div>
+<div class="panel"><h2>Манифест</h2><pre>{{ manifest }}</pre></div>
+{% endblock %}

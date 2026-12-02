@@ -1,0 +1,4 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3]; node[fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled"]; edge[fontname="DejaVu Sans" fontsize=9];
+n[label="new\nаударылмаған" fillcolor="#edf0f5"]; a[label="auto\nглоссарийден" fillcolor="#fdf3e1"]; r[label="reviewed\nаудармашы түзеткен" fillcolor="#fdf3e1"]; p[label="approved\nбекітілген" fillcolor="#e3f4ea"]; b[label="Пакетке кіреді\n(Ed25519 қолтаңба)" fillcolor="#fff5f6" shape=box3d];
+n->a[label="автоаударма"]; n->r[label="қолмен енгізу"]; a->r[label="өңдеу"]; a->p[label="бекіту\n(қатесіз)"]; r->p[label="бекіту\n(қатесіз)"]; r->n[label="мәтінді өшіру"]; p->b[label="барлығы 100%"];
+}

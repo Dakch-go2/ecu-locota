@@ -1,0 +1,9 @@
+digraph G { graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.3 ranksep=0.35]; node[fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#eef2f8"]; edge[fontname="DejaVu Sans" fontsize=9];
+s[shape=circle label="" width=0.25 fillcolor=black]; a1[label="Серверге check-update (HMAC)"]; d1[shape=diamond label="Жаңарту бар ма?" fillcolor="#fff5f6"];
+a2[label="Ed25519 қолтаңбасын тексеру"]; d2[shape=diamond label="Жарамды ма?" fillcolor="#fff5f6"];
+a3[label="HW ID, мерзім, anti-rollback"]; d3[shape=diamond label="Сәйкес пе?" fillcolor="#fff5f6"]; a4[label="Пакетті жүктеу,\nAES-256-GCM дешифрлау"];
+a5[label="SHA-256 тексеру"]; d4[shape=diamond label="Сәйкес пе?" fillcolor="#fff5f6"]; a6[label="Белсенді емес слотқа жазу"]; a7[label="Self-test"]; d5[shape=diamond label="Сәтті ме?" fillcolor="#fff5f6"];
+a8[label="Слотты ауыстыру,\n«installed» есебі" fillcolor="#e3f4ea"]; f1[label="Пакеттен бас тарту,\n«failed» есебі" fillcolor="#fde8e8"]; r1[label="Rollback: ескі слотта қалу,\n«rolled_back» есебі" fillcolor="#fde8e8"];
+e[shape=doublecircle label="" width=0.2 fillcolor=black];
+s->a1->d1; d1->a2[label="иә"]; d1->e[label="жоқ"]; a2->d2; d2->a3[label="иә"]; d2->f1[label="жоқ"]; a3->d3; d3->a4[label="иә"]; d3->f1[label="жоқ"]; a4->a5->d4; d4->a6[label="иә"]; d4->f1[label="жоқ"]; a6->a7->d5; d5->a8[label="иә"]; d5->r1[label="жоқ"]; a8->e; f1->e; r1->e;
+}

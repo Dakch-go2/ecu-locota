@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ECU LocOTA{% endblock %} — ECU LocOTA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <nav class="side">
+    <div class="logo"><b>ECU <span>Loc</span>OTA</b>
+      <small>Қытай автомобильдері ЭБА-сын жергіліктендіру және қорғалған OTA</small></div>
+    {% set ep = request.endpoint or '' %}
+    <a href="{{ url_for('views.dashboard') }}" class="{{ 'active' if ep=='views.dashboard' }}">📊 Бақылау тақтасы</a>
+    <a href="{{ url_for('views.models') }}" class="{{ 'active' if ep=='views.models' }}">🚗 Модельдер мен ЭБА</a>
+    <a href="{{ url_for('views.vehicles') }}" class="{{ 'active' if ep.startswith('views.vehicle') }}">🔑 Көліктер</a>
+    <a href="{{ url_for('views.firmware') }}" class="{{ 'active' if ep in ('views.firmware','views.firmware_detail','views.translate') }}">🌐 Жергіліктендіру</a>
+    <a href="{{ url_for('views.packages') }}" class="{{ 'active' if ep.startswith('views.package') }}">📦 Қол қойылған пакеттер</a>
+    <a href="{{ url_for('views.campaigns') }}" class="{{ 'active' if ep.startswith('views.campaign') }}">📡 OTA науқандары</a>
+    <a href="{{ url_for('views.security_page') }}" class="{{ 'active' if ep=='views.security_page' }}">🛡 Қауіпсіздік</a>
+    {% if g.user and g.user.role in ('admin','engineer') %}
+    <a href="{{ url_for('views.audit_log') }}" class="{{ 'active' if ep=='views.audit_log' }}">📜 Аудит журналы</a>
+    {% endif %}
+    {% if g.user %}
+    <div class="user"><b>{{ g.user.full_name }}</b>{{ ROLE_NAMES[g.user.role] }} ·
+      <a href="{{ url_for('auth.logout') }}">Шығу</a></div>
+    {% endif %}
+  </nav>
+  <main>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

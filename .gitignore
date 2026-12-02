@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+agent/state/
+.pytest_cache/
+*.sqlite3
+*.lpk
+.env

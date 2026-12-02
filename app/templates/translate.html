@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Аударма{% endblock %}
+{% block content %}
+<h1>Аударма редакторы — {{ LANGS[lang] }}</h1>
+<p class="sub">{{ fw.brand }} {{ fw.model }} · <span class="mono">{{ fw.hw_id }}</span> v{{ fw.version }} · шрифт: <span class="mono">{{ fw.charset }}</span> ·
+бекітілді {{ progress.approved }}/{{ progress.total }} ({{ progress.percent }}%) · <a href="{{ url_for('views.firmware_detail', fw_id=fw.id) }}">← БЖ бетіне</a></p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<div class="panel">
+<div class="row" style="margin-bottom:14px">
+<button class="btn" name="action" value="save">Сақтау</button>
+<button class="btn ghost" name="action" value="auto">Глоссарий бойынша автоаударма</button>
+{% if g.user.role in ('admin','engineer') %}<button class="btn gray" name="action" value="approve_all">Қатесіздерін бекіту</button>{% endif %}
+</div>
+<table><tr><th style="width:18%">Кілт</th><th style="width:16%">Қытайша</th><th>Аударма</th><th style="width:7%">Ұзын.</th><th style="width:11%">Күйі</th></tr>
+{% for r in rows %}<tr>
+<td class="mono">{{ r.key }}</td><td class="zh">{{ r.source_text }}</td>
+<td><input type="text" class="tr" name="t_{{ r.tid }}" value="{{ r.text }}">
+{% for i in r.issues %}<div class="issue">⚠ {{ i }}</div>{% endfor %}</td>
+<td>{{ r.text|length }}/{{ r.max_len }}</td><td><span class="badge b-{{ r.status }}">{{ r.status }}</span></td></tr>{% endfor %}
+</table></div></form>
+{% endblock %}

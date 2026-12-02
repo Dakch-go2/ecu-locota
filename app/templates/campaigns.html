@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}OTA науқандары{% endblock %}
+{% block content %}
+<h1>OTA жаңарту науқандары</h1>
+<p class="sub">Науқан құрылғанда пакет сәйкес ЭБА орнатылған барлық көліктерге бағытталады</p>
+<div class="panel"><table><tr><th>#</th><th>Атауы</th><th>Пакет</th><th>Күйі</th><th>Орнатылды</th><th>Құрылды</th></tr>
+{% for c in campaigns %}<tr><td>{{ c.id }}</td><td><a href="{{ url_for('views.campaign_detail', cid=c.id) }}">{{ c.name }}</a></td><td class="mono">{{ c.package_version }}</td>
+<td><span class="badge b-{{ c.status }}">{{ c.status }}</span></td><td><div class="bar"><i style="width:{{ (100*c.done/c.total)|round|int if c.total else 0 }}%"></i></div>{{ c.done }}/{{ c.total }}</td><td class="mono">{{ c.created_at }}</td></tr>
+{% else %}<tr><td colspan="6">Науқандар жоқ</td></tr>{% endfor %}</table></div>
+{% if g.user.role in ('admin','engineer') and packages %}
+<form class="panel" method="post"><h2>Жаңа науқан</h2><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<div class="row"><label>Атауы<input name="name" placeholder="Tiggo 7 Pro — қазақша интерфейс" style="width:300px"></label>
+<label>Пакет<select name="package_id">{% for p in packages %}<option value="{{ p.id }}">{{ p.package_version }} ({{ p.hw_id }})</option>{% endfor %}</select></label>
+<button class="btn">Іске қосу</button></div></form>
+{% endif %}
+{% endblock %}

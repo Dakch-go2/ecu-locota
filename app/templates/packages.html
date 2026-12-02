@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Пакеттер{% endblock %}
+{% block content %}
+<h1>Қол қойылған жергіліктендіру пакеттері</h1>
+<p class="sub">Әр пакеттің манифесіне Ed25519 цифрлық қолтаңбасы қойылады, мазмұны SHA-256 хэшімен бекітіледі</p>
+<div class="panel"><table><tr><th>#</th><th>Пакет нұсқасы</th><th>Модель</th><th>HW ID</th><th>Тіл</th><th>Көлемі</th><th>SHA-256</th><th>Кілт ID</th></tr>
+{% for p in packages %}<tr><td>{{ p.id }}</td><td><a href="{{ url_for('views.package_detail', pkg_id=p.id) }}">{{ p.package_version }}</a></td><td>{{ p.brand }} {{ p.model }}</td>
+<td class="mono">{{ p.hw_id }}</td><td>{{ p.lang }}</td><td>{{ p.size }} Б</td><td class="mono">{{ p.sha256|short(18) }}</td><td class="mono">{{ p.key_id }}</td></tr>
+{% else %}<tr><td colspan="8">Пакеттер жоқ. Аударманы 100% бекітіп, «Пакет жинау» батырмасын басыңыз.</td></tr>{% endfor %}</table></div>
+{% endblock %}

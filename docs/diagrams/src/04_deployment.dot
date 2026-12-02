@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.6]; node[fontname="DejaVu Sans" fontsize=11 shape=box3d style=filled fillcolor="#eef2f8"]; edge[fontname="DejaVu Sans" fontsize=9];
+subgraph cluster_dc { label="Сервер (Linux / Windows)"; style=rounded; srv[label="Python 3.11+\nFlask + Gunicorn/Waitress\nECU LocOTA"]; db[label="SQLite / PostgreSQL" shape=cylinder]; key[label="HSM / кілт файлы\nEd25519 жабық кілт" fillcolor="#fde8e8"]; srv->db; srv->key; }
+ws[label="Жұмыс орны\nбраузер"]; ws->srv[label="HTTPS :443"];
+subgraph cluster_car { label="Көлік"; style=rounded; tbox[label="T-Box\nOTA-агент + ашық кілт"]; ivi[label="IVI блогы\nA/B слот"]; cl[label="Аспаптар панелі"]; tbox->ivi[label="CAN / Ethernet"]; tbox->cl[label="CAN"]; }
+tbox->srv[label="LTE/4G · HTTPS\nHMAC сұраныстар"];
+}

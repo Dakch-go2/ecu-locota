@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Жергіліктендіру{% endblock %}
+{% block content %}
+<h1>БЖ ресурстары және жергіліктендіру</h1>
+<p class="sub">ЭБА бағдарламасынан алынған қытайша интерфейс жолдары (JSON ресурс файлы)</p>
+<div class="panel"><table><tr><th>#</th><th>Модель / блок</th><th>HW ID</th><th>Нұсқа</th><th>Файл</th><th>Жолдар</th><th>Жүктелді</th></tr>
+{% for f in firmware %}<tr><td>{{ f.id }}</td><td><a href="{{ url_for('views.firmware_detail', fw_id=f.id) }}">{{ f.brand }} {{ f.model }} — {{ f.ecu_type }}</a></td>
+<td class="mono">{{ f.hw_id }}</td><td>{{ f.version }}</td><td class="mono">{{ f.filename }}</td><td>{{ f.n_strings }}</td><td class="mono">{{ f.created_at }}</td></tr>{% endfor %}
+</table></div>
+{% if g.user.role in ('admin','engineer') %}
+<form class="panel" method="post" enctype="multipart/form-data"><h2>Ресурс файлын жүктеу</h2><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<div class="row"><label>ЭБА<select name="ecu_id">{% for e in ecus %}<option value="{{ e.id }}">{{ e.brand }} {{ e.model }} — {{ e.hw_id }}</option>{% endfor %}</select></label>
+<label>Нұсқа<input name="version" placeholder="2.4.0" style="width:100px"></label><label>JSON файл<input type="file" name="file" accept=".json" required></label><button class="btn">Жүктеу</button></div></form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}Бақылау тақтасы{% endblock %}
+{% block content %}
+<h1>Бақылау тақтасы</h1>
+<p class="sub">Жергіліктендіру мен OTA-жаңартулардың жалпы күйі</p>
+<div class="cards">
+  <div class="card"><div class="n">{{ stats.vehicles }}</div><div class="l">Көліктер</div></div>
+  <div class="card"><div class="n">{{ stats.ecus }}</div><div class="l">ЭБА түрлері</div></div>
+  <div class="card"><div class="n">{{ stats.firmware }}</div><div class="l">БЖ ресурстары</div></div>
+  <div class="card"><div class="n">{{ stats.packages }}</div><div class="l">Қол қойылған пакеттер</div></div>
+  <div class="card"><div class="n">{{ stats.campaigns }}</div><div class="l">Белсенді науқандар</div></div>
+</div>
+<div class="grid2">
+  <div class="panel"><h2>Аударма прогресі</h2>
+    <table><tr><th>БЖ</th><th>Тіл</th><th>Бекітілді</th><th></th></tr>
+    {% for p in progress %}
+      <tr><td>{{ p.fw.brand }} {{ p.fw.model }}<br><span class="mono">{{ p.fw.hw_id }} v{{ p.fw.version }}</span></td>
+      <td>{{ LANGS[p.lang] }}</td>
+      <td><div class="bar"><i style="width:{{ p.percent }}%"></i></div><small>{{ p.approved }}/{{ p.total }} ({{ p.percent }}%)</small></td>
+      <td><a href="{{ url_for('views.translate', fw_id=p.fw.id, lang=p.lang) }}">Ашу →</a></td></tr>
+    {% endfor %}</table>
+  </div>
+  <div class="panel"><h2>OTA орнату нәтижелері</h2>
+    <table><tr><th>Күйі</th><th>Саны</th></tr>
+    {% for st in ['pending','offered','downloaded','installed','failed','rolled_back'] %}
+      <tr><td><span class="badge b-{{ st }}">{{ st }}</span></td><td>{{ target_stats.get(st, 0) }}</td></tr>
+    {% endfor %}</table>
+  </div>
+</div>
+<div class="panel"><h2>Соңғы оқиғалар</h2>
+  <table><tr><th>Уақыт (UTC)</th><th>Кім</th><th>Әрекет</th><th>Толығырақ</th></tr>
+  {% for r in recent %}<tr><td class="mono">{{ r.ts }}</td><td>{{ r.actor }}</td><td><span class="badge">{{ r.action }}</span></td><td>{{ r.details }}</td></tr>{% endfor %}
+  </table></div>
+{% endblock %}

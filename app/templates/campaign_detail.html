@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ c.name }}{% endblock %}
+{% block content %}
+<h1>{{ c.name }}</h1><p class="sub">Пакет <span class="mono">{{ c.package_version }}</span> · SHA-256 <span class="mono">{{ c.sha256|short(24) }}</span> · күйі <span class="badge b-{{ c.status }}">{{ c.status }}</span></p>
+{% if g.user.role in ('admin','engineer') %}<form method="post" class="row" style="margin-bottom:14px"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<button class="btn gray" name="status" value="paused">Тоқтата тұру</button><button class="btn gray" name="status" value="active">Жалғастыру</button><button class="btn gray" name="status" value="done">Аяқтау</button></form>{% endif %}
+<div class="panel"><table><tr><th>VIN</th><th>Иесі</th><th>Күйі</th><th>Хабарлама</th><th>Жаңартылды</th></tr>
+{% for t in targets %}<tr><td class="mono">{{ t.vin }}</td><td>{{ t.owner }}</td><td><span class="badge b-{{ t.status }}">{{ t.status }}</span></td><td>{{ t.message or '' }}</td><td class="mono">{{ t.updated_at }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

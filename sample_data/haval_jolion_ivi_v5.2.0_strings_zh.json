@@ -1,0 +1,94 @@
+{
+  "ecu_hw_id": "HAVAL-JOL-IVI-C3",
+  "vehicle": "Haval Jolion 2024",
+  "version": "5.2.0",
+  "source_lang": "zh",
+  "format": "locota-resource/1",
+  "strings": [
+    {
+      "key": "menu.home",
+      "text": "主页",
+      "max_len": 12
+    },
+    {
+      "key": "menu.navigation",
+      "text": "导航",
+      "max_len": 14
+    },
+    {
+      "key": "menu.music",
+      "text": "音乐",
+      "max_len": 12
+    },
+    {
+      "key": "menu.radio",
+      "text": "收音机",
+      "max_len": 12
+    },
+    {
+      "key": "menu.phone",
+      "text": "电话",
+      "max_len": 12
+    },
+    {
+      "key": "menu.settings",
+      "text": "设置",
+      "max_len": 14
+    },
+    {
+      "key": "menu.vehicle",
+      "text": "车辆",
+      "max_len": 12
+    },
+    {
+      "key": "climate.ac",
+      "text": "空调",
+      "max_len": 14
+    },
+    {
+      "key": "climate.temperature",
+      "text": "温度",
+      "max_len": 14
+    },
+    {
+      "key": "climate.fan_speed",
+      "text": "风量",
+      "max_len": 22
+    },
+    {
+      "key": "climate.defrost",
+      "text": "除霜",
+      "max_len": 16
+    },
+    {
+      "key": "climate.outside_temp",
+      "text": "外部温度",
+      "max_len": 20
+    },
+    {
+      "key": "seat.heating",
+      "text": "座椅加热",
+      "max_len": 18
+    },
+    {
+      "key": "warn.door_open",
+      "text": "车门未关",
+      "max_len": 16
+    },
+    {
+      "key": "sys.update",
+      "text": "系统更新",
+      "max_len": 18
+    },
+    {
+      "key": "sys.confirm",
+      "text": "确定",
+      "max_len": 10
+    },
+    {
+      "key": "sys.cancel",
+      "text": "取消",
+      "max_len": 10
+    }
+  ]
+}
